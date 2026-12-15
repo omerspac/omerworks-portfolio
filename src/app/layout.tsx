@@ -17,7 +17,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://omerspac.github.io/omerworks-portfolio";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const withBasePath = (path: string) => {
+  if (!path) return path;
+  if (/^https?:\/\//.test(path)) return path;
+  return `${basePath}${path.startsWith("/") ? path : `/${path}`}`;
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -46,9 +53,9 @@ export const metadata: Metadata = {
     follow: true,
   },
   icons: {
-    icon: siteConfig.logo.src,
-    shortcut: siteConfig.logo.src,
-    apple: siteConfig.logo.src,
+    icon: withBasePath(siteConfig.logo.src),
+    shortcut: withBasePath(siteConfig.logo.src),
+    apple: withBasePath(siteConfig.logo.src),
   },
   category: "portfolio",
 };

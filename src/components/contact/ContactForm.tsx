@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useId, useState } from "react";
+import { siteConfig } from "@/src/data/site";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
@@ -47,8 +48,8 @@ function validate(values: {
 
 /**
  * Client Component.
- * Handles form state/validation and submits to the local API route.
- * Actual delivery must be configured on the server (see /api/contact).
+ * Static GitHub Pages build: server-side delivery is disabled, so the form opens
+ * the visitor's email client (mailto) instead of calling an API route.
  */
 export function ContactForm() {
   const id = useId();
@@ -91,39 +92,24 @@ export function ContactForm() {
     setStatus("submitting");
     setErrors({});
 
+    // Server-side /api/contact is intentionally disabled for static GitHub Pages hosting.
+    // Keep the UI functional by handing off to the user's mail client.
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: values.name,
-          email: values.email,
-          subject: values.subject,
-          message: values.message,
-          company: values.company,
-        }),
-      });
-
-      const data = (await res.json().catch(() => null)) as
-        | { ok?: boolean; error?: string }
-        | null;
-
-      if (!res.ok || !data?.ok) {
-        setStatus("error");
-        setStatusMessage(
-          data?.error ||
-            "Message could not be sent. The contact form is not configured for delivery yet.",
-        );
-        return;
-      }
-
+      const subject = values.subject.trim();
+      const body = [
+        `Name: ${values.name.trim()}`,
+        `Email: ${values.email.trim()}`,
+        "",
+        values.message.trim(),
+      ].join("\n");
+      const mailto = `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
       setStatus("success");
-      setStatusMessage("Message sent successfully. I'll get back to you soon.");
-      setValues({ name: "", email: "", subject: "", message: "", company: "" });
+      setStatusMessage("Your email app should open with the message ready to send.");
     } catch {
       setStatus("error");
       setStatusMessage(
-        "Something went wrong while sending your message. Please try again or use the email link.",
+        "Could not open your email app. Please use the email link on this page instead.",
       );
     }
   };
@@ -254,7 +240,7 @@ export function ContactForm() {
           disabled={status === "submitting"}
           className="inline-flex h-12 w-full items-center justify-center bg-foreground px-8 text-[13px] font-medium tracking-[0.08em] text-background transition-colors hover:bg-[#d8d6d1] disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {status === "submitting" ? "Sending..." : "Send Message"}
+          {status === "submitting" ? "Opening..." : "Send Message"}
         </button>
       </div>
 

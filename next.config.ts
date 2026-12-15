@@ -1,17 +1,26 @@
 import type { NextConfig } from "next";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/omerworks-portfolio";
+
 const nextConfig: NextConfig = {
-  output: process.env.GITHUB_PAGES === "true" ? "export" : undefined,
-
-  basePath:
-    process.env.GITHUB_PAGES === "true"
-      ? "/omerworks-portfolio"
-      : "",
-
+  output: "export",
+  basePath,
+  assetPrefix: basePath,
+  trailingSlash: true,
   images: {
     unoptimized: true,
+  },
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
   },
 };
 
 export default nextConfig;
-
