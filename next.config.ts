@@ -1,4 +1,4 @@
-import type { NextConfig } from "next";
+﻿import type { NextConfig } from "next";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/omerworks-portfolio";
 
@@ -24,3 +24,4 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+

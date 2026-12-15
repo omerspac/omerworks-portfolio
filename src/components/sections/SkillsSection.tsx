@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { Section } from "@/src/components/layout/Section";
 import { SectionHeading } from "@/src/components/layout/SectionHeading";
 import { skillGroups } from "@/src/data/portfolio";
+import { assetPath } from "@/src/lib/assetPath";
 
 const softwareLogos: Record<string, string> = {
   "Autodesk 3ds Max": "/images/softwares/3ds-max-logo.png",
@@ -27,7 +28,7 @@ function SoftwareCard({ name, span = false, index = 0 }: { name: string; span?: 
       <div className="relative flex h-12 w-12 shrink-0 items-center justify-center border border-border bg-background/80 p-2 transition-colors duration-300 group-hover:border-border-strong">
         {logo ? (
           <Image
-            src={logo}
+            src={assetPath(logo)}
             alt={`${name} logo`}
             width={48}
             height={48}
@@ -131,3 +132,4 @@ export function SkillsSection() {
     </Section>
   );
 }
+

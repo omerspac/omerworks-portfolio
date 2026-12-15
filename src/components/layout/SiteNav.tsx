@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { siteConfig } from "@/src/data/site";
+import { assetPath } from "@/src/lib/assetPath";
 
 const navItems = [
   { label: "Home", href: "#home" },
@@ -71,7 +72,7 @@ export function SiteNav() {
         >
           <span className="relative block h-10 w-10 overflow-hidden">
             <Image
-              src={siteConfig.logo.src}
+              src={assetPath(siteConfig.logo.src)}
               alt={siteConfig.logo.alt}
               fill
               sizes="40px"
@@ -200,3 +201,4 @@ export function SiteNav() {
     </header>
   );
 }
+

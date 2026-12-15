@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import type { PortfolioProject } from "@/src/types/portfolio";
+import { assetPath } from "@/src/lib/assetPath";
 
 interface ProjectViewerProps {
   project: PortfolioProject;
@@ -175,7 +176,7 @@ export function ProjectViewer({
               {project.images.map((src, index) => (
                 <figure key={src} className="border border-border bg-[#0f0f10]">
                   <Image
-                    src={src}
+                    src={assetPath(src)}
                     alt={`${project.title} - render ${index + 1}`}
                     width={1920}
                     height={1080}
@@ -229,3 +230,4 @@ export function ProjectViewer({
     </div>
   );
 }
+
