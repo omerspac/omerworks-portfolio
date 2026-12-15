@@ -81,8 +81,8 @@ export const projects: PortfolioProject[] = [
     category: "Vehicle",
     description:
       "A 3D vehicle render of a Ford DAF 01Y, focusing on hard-surface detail and a clear studio presentation.",
-    coverImage: "/images/portfolio/FORD-DAF-01Y.jpg",
-    images: ["/images/portfolio/FORD-DAF-01Y.jpg"],
+    coverImage: "/images/portfolio/Ford-DAF-01Y.jpg",
+    images: ["/images/portfolio/Ford-DAF-01Y.jpg"],
     software: ["3Ds Max", "Blender"],
   },
   {
