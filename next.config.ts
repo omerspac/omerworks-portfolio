@@ -1,20 +1,17 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  experimental: {
-    agentFeedback: true,
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
+  output: process.env.GITHUB_PAGES === "true" ? "export" : undefined,
+
+  basePath:
+    process.env.GITHUB_PAGES === "true"
+      ? "/omerworks-portfolio"
+      : "",
+
+  images: {
+    unoptimized: true,
   },
 };
 
 export default nextConfig;
+
