@@ -1,6 +1,7 @@
 ﻿import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { PortfolioProject } from "@/src/types/portfolio";
+import { assetPath } from "@/src/lib/assetPath";
 
 interface ProjectCardProps {
   project: PortfolioProject;
@@ -32,7 +33,7 @@ export function ProjectCard({ project, onSelect, revealDelay = 0 }: ProjectCardP
       >
         <div className="relative aspect-[4/3] overflow-hidden border border-border bg-background-elevated transition-colors duration-300 group-hover:border-border-strong cursor-pointer">
           <Image
-            src={project.coverImage}
+            src={assetPath(project.coverImage)}
             alt={`${project.title} cover render`}
             fill
             sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw"
@@ -80,3 +81,4 @@ export function ProjectCard({ project, onSelect, revealDelay = 0 }: ProjectCardP
     </article>
   );
 }
+

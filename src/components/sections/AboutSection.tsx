@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { Section } from "@/src/components/layout/Section";
 import { SectionHeading } from "@/src/components/layout/SectionHeading";
 import { siteConfig } from "@/src/data/site";
+import { assetPath } from "@/src/lib/assetPath";
 
 const workflowSteps = [
   {
@@ -128,7 +129,7 @@ export function AboutSection() {
                   <div className="relative w-full">
                     <div className="relative mx-auto aspect-[2092/2326] w-full max-w-[340px]">
                       <Image
-                        src={siteConfig.aboutImage.src}
+                        src={assetPath(siteConfig.aboutImage.src)}
                         alt={siteConfig.aboutImage.alt}
                         fill
                         sizes="(min-width: 1024px) 28vw, 70vw"
@@ -210,3 +211,4 @@ export function AboutSection() {
     </Section>
   );
 }
+

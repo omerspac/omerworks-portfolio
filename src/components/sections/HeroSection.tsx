@@ -2,6 +2,7 @@
 import type { CSSProperties } from "react";
 import { Section } from "@/src/components/layout/Section";
 import { siteConfig } from "@/src/data/site";
+import { assetPath } from "@/src/lib/assetPath";
 
 /**
  * Server Component.
@@ -104,7 +105,7 @@ export function HeroSection() {
               className="relative"
             >
               <Image
-                src={siteConfig.heroImage.src}
+                src={assetPath(siteConfig.heroImage.src)}
                 alt={siteConfig.heroImage.alt}
                 width={siteConfig.heroImage.width}
                 height={siteConfig.heroImage.height}
@@ -138,4 +139,5 @@ export function HeroSection() {
     </Section>
   );
 }
+
 

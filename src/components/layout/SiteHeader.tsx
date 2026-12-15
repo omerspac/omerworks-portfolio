@@ -1,6 +1,7 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/src/data/site";
+import { assetPath } from "@/src/lib/assetPath";
 import { SiteNav } from "./SiteNav";
 
 /**
@@ -19,7 +20,7 @@ export function SiteHeader() {
         >
           <span className="relative block h-10 w-10 shrink-0 overflow-hidden border border-border bg-background-elevated/60">
             <Image
-              src={siteConfig.logo.src}
+              src={assetPath(siteConfig.logo.src)}
               alt={siteConfig.logo.alt}
               fill
               sizes="40px"
@@ -42,3 +43,4 @@ export function SiteHeader() {
     </header>
   );
 }
+

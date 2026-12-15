@@ -1,6 +1,7 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import { navItems } from "@/src/data/navigation";
 import { siteConfig, socialLinks } from "@/src/data/site";
+import { assetPath } from "@/src/lib/assetPath";
 
 const copyrightYear = 2026;
 
@@ -14,7 +15,7 @@ export function SiteFooter() {
             <div className="flex items-center gap-4">
               <span className="relative block h-12 w-12 shrink-0 overflow-hidden border border-border bg-background-elevated/60">
                 <Image
-                  src={siteConfig.logo.src}
+                  src={assetPath(siteConfig.logo.src)}
                   alt={siteConfig.logo.alt}
                   fill
                   sizes="48px"
@@ -88,7 +89,7 @@ export function SiteFooter() {
                   >
                     <span>{link.label}</span>
                     <span aria-hidden="true" className="text-muted-2">
-                      ↗
+                      â†—
                     </span>
                   </a>
                 </li>
@@ -99,7 +100,7 @@ export function SiteFooter() {
 
         <div className="flex flex-col gap-4 pt-8 text-[12px] tracking-[0.04em] text-muted-2 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {copyrightYear} {siteConfig.name}. All rights reserved.
+            Â© {copyrightYear} {siteConfig.name}. All rights reserved.
           </p>
           <p className="text-muted-2/80">Portfolio</p>
         </div>
@@ -107,3 +108,4 @@ export function SiteFooter() {
     </footer>
   );
 }
+
